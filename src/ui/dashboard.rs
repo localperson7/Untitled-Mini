@@ -514,7 +514,7 @@ mod tests {
     fn mount_labels_are_short() {
         assert_eq!(mount_label("/"), "/");
         assert_eq!(mount_label("/boot"), "boot");
-        assert_eq!(mount_label("/run/media/abdu/Transcend"), "Trans…");
+        assert_eq!(mount_label("/run/media/user/Transcend"), "Trans…");
     }
 
     #[test]

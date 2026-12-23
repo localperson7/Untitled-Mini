@@ -1,11 +1,11 @@
 # NEXUS Mini v0.3 development status
 
 This is an isolated, incomplete development snapshot, not a release candidate.
-The original v0.2 installation is not modified. Rust, Cargo and an interactive
-terminal are required for building and running from source:
+Rust 1.95 or newer, Cargo and an interactive terminal are required for building
+and running from source. See the [README](README.md) for full installation steps:
 
 ```sh
-cargo build --release
+cargo build --release --locked
 ./target/release/nexus-mini
 ```
 

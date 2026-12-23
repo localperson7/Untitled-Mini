@@ -1,6 +1,6 @@
 > **v0.3 development snapshot — not release ready.** Linux has automated checks. A Windows x86_64 test binary was cross-built and tested under Wine; native Windows and macOS builds and interactive terminals remain unverified. The optional AI setup wizard can download a model only after confirmation; it does not install Ollama. See [v0.3 status and limitations](V03-STATUS.md) and [Windows development instructions](WINDOWS.md).
 
-# NEXUS Mini Edition v0.2
+# NEXUS Mini Edition v0.3
 
 Терминальная панель для CachyOS на Rust, Ratatui и Crossterm. Для работы нужен
 терминал размером от 80×24.
@@ -9,45 +9,89 @@
   RAM, swap, GPU и диски. NVIDIA опрашивается через NVML, AMD через sysfs.
 - **AI Chat** — выбор установленной модели Ollama, потоковый вывод и история
   диалога на время сеанса. Принимает русский текст и вставку из буфера.
-- **Apps** — ярлыки JNE и CubeLab, а также найденные OpenClaw, Steam,
-  браузер, файловый менеджер и терминал. Можно добавить свои ярлыки.
+- **Apps** — ярлыки проектов JNE и CubeLab (если они есть на компьютере), а также
+  найденные OpenClaw, Steam, браузер, файловый менеджер и терминал. Можно
+  добавить свои ярлыки.
 - **Classified** — автоматический бой JARVIS и OpenClaw. Подсказка к открытию
   есть в справке.
 
-## Сборка и установка в fish
+## Установка на CachyOS и Arch Linux
 
-```fish
-cd /home/abdu/Projects/NEXUS-Mini-v0.2
-cargo build --release
-mkdir -p "$HOME/.local/bin"
-ln -sT -- "$PWD/target/release/nexus-mini" "$HOME/.local/bin/nexus-mini"
+Команды ниже работают в fish, bash и zsh, если не указано иное.
+
+**1. Зависимости.** Нужны `git`, компоновщик из `gcc` и Rust 1.95 или новее:
+
+```sh
+sudo pacman -Syu --needed git gcc rust
 ```
 
-Команда создания ссылки завершится ошибкой, если имя уже занято, в том числе
-битой ссылкой. Проверить назначение можно через `ls -l ~/.local/bin/nexus-mini`.
-Если каталог отсутствует в `PATH`, выполните `fish_add_path ~/.local/bin`.
+Если Rust уже установлен через `rustup`, пакет `rust` с ним конфликтует.
+Уберите его из команды и обновите toolchain:
 
-```fish
+```sh
+sudo pacman -Syu --needed git gcc rustup
+rustup default stable
+rustup update stable
+```
+
+Необязательные пакеты: `ollama` для AI Chat, `nvidia-utils` для метрик NVIDIA,
+`xdg-utils` для открытия ссылок в браузере. Без них панель запускается, но
+соответствующие функции недоступны.
+
+**2. Сборка и установка.** Клонировать можно в любой каталог:
+
+```sh
+git clone https://github.com/localperson7/NEXUS-Mini.git
+cd NEXUS-Mini
+cargo build --release --locked
+install -Dm755 target/release/nexus-mini "$HOME/.local/bin/nexus-mini"
+```
+
+`install` копирует бинарник, поэтому программа не зависит от расположения
+клона. Повторный запуск команды безопасен: она заменит прежнюю версию, в том
+числе символическую ссылку из старой инструкции.
+
+**3. Запуск.**
+
+```sh
 nexus-mini --version
-cd /tmp
 nexus-mini
 ```
 
-**Обновление.** Соберите новую версию командой `cargo build --release` в
-каталоге NEXUS-Mini-v0.2. При следующем запуске ссылка откроет новый бинарник.
-Если каталог проекта перемещён или удалён `target`, восстановите сборку и,
-при необходимости, создайте ссылку заново.
-
-**Удаление.** Убедитесь, что ссылка ведёт в каталог v0.2, затем удалите её.
-Конфигурация, журналы и сборка хранятся отдельно.
+Если команда не найдена, добавьте `~/.local/bin` в `PATH` и откройте новый
+терминал. В fish:
 
 ```fish
-set -l nexus_link "$HOME/.local/bin/nexus-mini"
-set -l nexus_target (readlink -- "$nexus_link" 2>/dev/null)
-if test "$nexus_target" = /home/abdu/Projects/NEXUS-Mini-v0.2/target/release/nexus-mini
-    unlink -- "$nexus_link"
-end
+fish_add_path ~/.local/bin
 ```
+
+В bash (для zsh замените `~/.bashrc` на `~/.zshrc`):
+
+```sh
+echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
+```
+
+### Обновление
+
+В каталоге клона выполните:
+
+```sh
+git pull --ff-only
+cargo build --release --locked
+install -Dm755 target/release/nexus-mini "$HOME/.local/bin/nexus-mini"
+```
+
+Если панель была открыта, перезапустите её.
+
+### Удаление
+
+```sh
+rm -f "$HOME/.local/bin/nexus-mini"
+```
+
+Каталог клона можно удалить отдельно. Конфигурация и журналы сохраняются. Чтобы
+стереть и их, удалите `~/.config/nexus-mini` и `~/.local/state/nexus-mini` (или
+одноимённые каталоги в `$XDG_CONFIG_HOME` и `$XDG_STATE_HOME`).
 
 ## Клавиши
 
@@ -101,6 +145,10 @@ Ollama, если он выключен, и выберите установлен
 - Свои команды задаются в `~/.config/nexus-mini/config.toml` или
   `$XDG_CONFIG_HOME/nexus-mini/config.toml`. Формат описан в
   [config.example.toml](config.example.toml).
+
+JNE и CubeLab — отдельные проекты, они не входят в этот репозиторий и не нужны
+для работы панели. Без них ярлыки остаются в списке с пометкой о причине. Ярлык
+с тем же `id` в конфигурации заменяет встроенный.
 
 Apps запускает программы напрямую после подтверждения. Запущенные процессы
 продолжают работать после выхода из панели. `s` отправляет SIGTERM группе

@@ -2,6 +2,7 @@
 name = "nexus-mini"
 version = "0.3.0"
 edition = "2024"
+rust-version = "1.95"
 description = "NEXUS Mini Edition — a native Rust cross-platform terminal command center"
 license = "MIT"
 publish = false

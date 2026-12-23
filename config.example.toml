@@ -13,8 +13,8 @@ url = "http://127.0.0.1:11434"
 # id = "jne"
 # name = "JNE (AI)"
 # description = "JNE с живым Ollama"
-# program = "~/Projects/javohir-jne-x05-1-20261121-02/run-ai"
-# cwd = "~/Projects/javohir-jne-x05-1-20261121-02"
+# program = "~/Projects/javohir-jne-example/run-ai"
+# cwd = "~/Projects/javohir-jne-example"
 
 # [[launcher]]
 # id = "cubelab"
