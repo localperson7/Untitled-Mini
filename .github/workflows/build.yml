@@ -1,0 +1,48 @@
+name: Build and test
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            target: x86_64-unknown-linux-gnu
+          - os: windows-latest
+            target: x86_64-pc-windows-msvc
+          - os: macos-15-intel
+            target: x86_64-apple-darwin
+          - os: macos-14
+            target: aarch64-apple-darwin
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+          components: rustfmt, clippy
+      - run: cargo fmt --check
+      - run: cargo clippy --locked --all-targets --target ${{ matrix.target }}
+      - run: cargo test --locked --target ${{ matrix.target }}
+      - run: cargo build --locked --release --target ${{ matrix.target }}
+      - name: Package build (no publication)
+        shell: pwsh
+        run: |
+          $binary = if ($IsWindows) { "nexus-mini.exe" } else { "nexus-mini" }
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Copy-Item "target/${{ matrix.target }}/release/$binary" dist/
+          Copy-Item README.md,V03-STATUS.md,WINDOWS.md,config.example.toml dist/
+          Compress-Archive -Path dist/* -DestinationPath "nexus-mini-${{ matrix.target }}.zip"
+          $hash = (Get-FileHash "nexus-mini-${{ matrix.target }}.zip" -Algorithm SHA256).Hash.ToLower()
+          "$hash  nexus-mini-${{ matrix.target }}.zip" | Out-File -Encoding ascii "nexus-mini-${{ matrix.target }}.zip.sha256"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nexus-mini-${{ matrix.target }}
+          path: |
+            nexus-mini-${{ matrix.target }}.zip
+            nexus-mini-${{ matrix.target }}.zip.sha256

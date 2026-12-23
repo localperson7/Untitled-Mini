@@ -1,0 +1,33 @@
+# NEXUS Mini — пример конфигурации.
+# Скопируйте в ~/.config/nexus-mini/config.toml и измените под себя.
+# Файл необязателен: без него используются значения по умолчанию.
+
+[ollama]
+# По умолчанию: http://127.0.0.1:11434. Поддерживаются локальные HTTP-адреса.
+url = "http://127.0.0.1:11434"
+
+# Совпадающий id заменяет встроенный ярлык. Новый id добавляется в список.
+# Программа запускается напрямую, без shell: аргументы передаются как есть.
+
+# [[launcher]]
+# id = "jne"
+# name = "JNE (AI)"
+# description = "JNE с живым Ollama"
+# program = "~/Projects/javohir-jne-x05-1-20261121-02/run-ai"
+# cwd = "~/Projects/javohir-jne-x05-1-20261121-02"
+
+# [[launcher]]
+# id = "cubelab"
+# name = "CubeLab"
+# program = "/usr/bin/npm"
+# args = ["run", "preview", "--", "--port", "4175", "--strictPort"]
+# cwd = "~/Projects/CubeLab"
+# requires = "~/Projects/CubeLab/dist/index.html"
+# url = "http://127.0.0.1:4175/"
+
+# [[launcher]]
+# id = "btop"
+# name = "btop"
+# description = "Монитор процессов"
+# program = "/usr/bin/kitty"
+# args = ["btop"]
