@@ -2,7 +2,7 @@
 
 # Untitled Mini v0.3
 
-Терминальный помощник из серии `Untitled`. Раньше назывался NEXUS Mini: команда `nexus-mini`, адрес репозитория и файлы настроек остались прежними.
+Терминальный помощник из серии `Untitled`. Раньше назывался NEXUS Mini: команда `nexus-mini` и файлы настроек остались прежними.
 
 Терминальная панель для CachyOS на Rust, Ratatui и Crossterm. Для работы нужен
 терминал размером от 80×24.
@@ -24,14 +24,14 @@
 **1. Зависимости.** Нужны `git`, компоновщик из `gcc` и Rust 1.95 или новее:
 
 ```sh
-sudo pacman -Syu --needed git gcc rust
+sudo pacman -Syu --needed git gcc
+command -v cargo >/dev/null || sudo pacman -S --needed rust
 ```
 
-Если Rust уже установлен через `rustup`, пакет `rust` с ним конфликтует.
-Уберите его из команды и обновите toolchain:
+Вторая строка ставит Rust, только если его ещё нет: пакеты `rust` и `rustup`
+конфликтуют. Если Rust у вас из `rustup`, обновите toolchain:
 
 ```sh
-sudo pacman -Syu --needed git gcc rustup
 rustup default stable
 rustup update stable
 ```
@@ -43,8 +43,8 @@ rustup update stable
 **2. Сборка и установка.** Клонировать можно в любой каталог:
 
 ```sh
-git clone https://github.com/localperson7/NEXUS-Mini.git
-cd NEXUS-Mini
+git clone https://github.com/localperson7/Untitled-Mini.git
+cd Untitled-Mini
 cargo build --release --locked
 install -Dm755 target/release/nexus-mini "$HOME/.local/bin/nexus-mini"
 ```
@@ -56,12 +56,12 @@ install -Dm755 target/release/nexus-mini "$HOME/.local/bin/nexus-mini"
 **3. Запуск.**
 
 ```sh
-nexus-mini --version
-nexus-mini
+~/.local/bin/nexus-mini --version
+~/.local/bin/nexus-mini
 ```
 
-Если команда не найдена, добавьте `~/.local/bin` в `PATH` и откройте новый
-терминал. В fish:
+Чтобы запускать панель просто как `nexus-mini`, добавьте `~/.local/bin` в `PATH`
+и откройте новый терминал. В fish:
 
 ```fish
 fish_add_path ~/.local/bin
