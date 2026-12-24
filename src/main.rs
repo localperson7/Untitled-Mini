@@ -1,4 +1,4 @@
-//! NEXUS Mini Edition — a native Rust terminal command center.
+//! Untitled Mini — a native Rust terminal command center.
 
 mod app;
 mod battle;
@@ -30,7 +30,7 @@ use metrics::Collector;
 const METRICS_EVERY: Duration = Duration::from_secs(1);
 
 const HELP: &str = concat!(
-    "NEXUS Mini Edition v",
+    "Untitled Mini v",
     env!("CARGO_PKG_VERSION"),
     " — native terminal command center
 
@@ -90,7 +90,7 @@ fn main() -> ExitCode {
 
     match result {
         Ok(still_running) => {
-            println!("◆ NEXUS Mini closed. Terminal restored.");
+            println!("[ ] Untitled Mini closed. Terminal restored.");
             if !still_running.is_empty() {
                 println!(
                     "  Still running (started from the Hub): {}",
@@ -136,7 +136,7 @@ fn run(
         ),
         None => app.notify(
             ToastKind::Info,
-            "Welcome to NEXUS Mini v0.3. Press ? for keys, q to quit.",
+            "Welcome to Untitled Mini v0.3. Press ? for keys, q to quit.",
         ),
     }
 

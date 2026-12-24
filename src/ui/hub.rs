@@ -32,7 +32,7 @@ pub fn badge(launches: &LaunchManager, i: usize) -> (String, Color) {
         ProcState::Failed(_) => ("✕ FAILED".into(), theme::CRIT),
         ProcState::Reused => ("↗ OPENED".into(), theme::ACCENT),
         ProcState::Idle => match launches.specs()[i].availability() {
-            Availability::Ready => ("◆ READY".into(), theme::VIOLET),
+            Availability::Ready => ("◆ READY".into(), theme::INK),
             Availability::Missing(_) => ("✕ UNAVAILABLE".into(), theme::CRIT),
         },
     }

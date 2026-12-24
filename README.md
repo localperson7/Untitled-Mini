@@ -1,6 +1,8 @@
 > **v0.3 development snapshot — not release ready.** Linux has automated checks. A Windows x86_64 test binary was cross-built and tested under Wine; native Windows and macOS builds and interactive terminals remain unverified. The optional AI setup wizard can download a model only after confirmation; it does not install Ollama. See [v0.3 status and limitations](V03-STATUS.md) and [Windows development instructions](WINDOWS.md).
 
-# NEXUS Mini Edition v0.3
+# Untitled Mini v0.3
+
+Терминальный помощник из серии `Untitled`. Раньше назывался NEXUS Mini: команда `nexus-mini`, адрес репозитория и файлы настроек остались прежними.
 
 Терминальная панель для CachyOS на Rust, Ratatui и Crossterm. Для работы нужен
 терминал размером от 80×24.
@@ -121,7 +123,7 @@ rm -f "$HOME/.local/bin/nexus-mini"
 Esc запрашивает отмену: закрытие соединения может занять время. Отображается
 прогресс, присланный Ollama для текущего слоя; частичные данные могут остаться
 в его кэше. Проверяйте, что доверяете локальному сервису и что на диске с его
-моделями достаточно места. NEXUS не может надёжно определить расположение
+моделями достаточно места. Untitled Mini не может надёжно определить расположение
 хранилища сервера или доступное в нём место.
 
 По умолчанию чат обращается к `http://127.0.0.1:11434`. Запустите локальный

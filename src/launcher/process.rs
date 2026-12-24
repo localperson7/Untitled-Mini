@@ -3,7 +3,7 @@
 //! Safety rules:
 //! * programs run only after an explicit, confirmed key press;
 //! * they are executed directly (`execve`), never through a shell;
-//! * each child gets its own process group, so it outlives NEXUS Mini and
+//! * each child gets its own process group, so it outlives Untitled Mini and
 //!   receives no terminal signals from it;
 //! * only processes started here can be stopped here (SIGTERM, never SIGKILL).
 
@@ -177,7 +177,7 @@ impl LaunchManager {
     pub fn stop(&mut self, index: usize) -> Result<String, String> {
         let name = self.specs[index].name.clone();
         let ProcState::Running { pid, .. } = self.slots[index].state else {
-            return Err(format!("{name} was not started by NEXUS Mini"));
+            return Err(format!("{name} was not started by Untitled Mini"));
         };
         #[cfg(unix)]
         {

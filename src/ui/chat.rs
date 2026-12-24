@@ -120,7 +120,7 @@ fn render_models(f: &mut Frame, area: Rect, app: &App) {
         f.render_widget(
             Paragraph::new(vec![
                 Line::styled("No local models installed.", theme::dim()),
-                Line::styled("NEXUS Mini never downloads", theme::faint()),
+                Line::styled("Untitled Mini never downloads", theme::faint()),
                 Line::styled("models for you.", theme::faint()),
             ]),
             inner,
@@ -203,7 +203,7 @@ pub fn transcript_lines(app: &App, width: usize) -> Vec<Line<'static>> {
     for e in &app.chat.entries {
         match e.kind {
             EntryKind::User => {
-                lines.push(Line::styled("▍You", Style::new().fg(theme::VIOLET).bold()));
+                lines.push(Line::styled("▍You", Style::new().fg(theme::INK).bold()));
                 for l in wrap(&e.text, body_w) {
                     lines.push(Line::styled(format!("  {l}"), Style::new().fg(theme::TEXT)));
                 }
@@ -371,7 +371,7 @@ fn render_input(f: &mut Frame, area: Rect, app: &App) {
     let (visible, cursor_col) = app.input.view((inner.width as usize).saturating_sub(2));
     f.render_widget(
         Paragraph::new(Line::from(vec![
-            Span::styled(prompt, Style::new().fg(theme::VIOLET).bold()),
+            Span::styled(prompt, Style::new().fg(theme::INK).bold()),
             Span::styled(visible, Style::new().fg(theme::TEXT)),
         ])),
         inner,

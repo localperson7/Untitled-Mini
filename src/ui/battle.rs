@@ -544,7 +544,7 @@ fn render_arena(buf: &mut Buffer, arena: Rect, b: &Battle) {
             FloatKind::Crit => theme::CRIT,
             FloatKind::Miss => theme::DIM,
             FloatKind::Heal => theme::OK,
-            FloatKind::Cheer => theme::VIOLET,
+            FloatKind::Cheer => theme::INK,
         };
         let mut style = Style::new().fg(color).bold();
         if fl.age > battle::FLOATER_LIFE * 0.7 {
@@ -637,7 +637,7 @@ fn confetti(effects: &mut Vec<(i32, i32, String, Style)>, arena: Rect, t: f32) {
     const GLYPHS: [&str; 5] = ["*", "✦", "·", "+", "°"];
     const COLORS: [Color; 5] = [
         theme::AMBER,
-        theme::VIOLET,
+        theme::INK,
         theme::ACCENT,
         theme::OK,
         theme::CRAB,

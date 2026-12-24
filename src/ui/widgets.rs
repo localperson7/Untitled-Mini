@@ -1,4 +1,4 @@
-//! Reusable building blocks for the NEXUS look.
+//! Reusable building blocks for the Untitled Mini look.
 
 use ratatui::layout::{Constraint, Flex, Layout, Rect};
 use ratatui::style::{Color, Style};

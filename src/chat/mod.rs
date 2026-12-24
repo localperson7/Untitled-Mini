@@ -18,7 +18,7 @@ pub const MAX_PROMPT_BYTES: usize = 2000;
 const CONTEXT_TOKENS: usize = 4096;
 const ANSWER_TOKENS: usize = 1024;
 
-pub const SYSTEM_PROMPT: &str = "You are the assistant inside NEXUS Mini, a terminal \
+pub const SYSTEM_PROMPT: &str = "You are the assistant inside Untitled Mini, a terminal \
 dashboard running on the user's CachyOS Linux PC. Answer helpfully and concisely, in the \
 language the user writes in. Use plain text; light Markdown is fine.";
 

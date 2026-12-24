@@ -70,7 +70,7 @@ pub fn draw(f: &mut Frame, v: &View) -> Option<usize> {
 
 fn render_too_small(f: &mut Frame, area: Rect) {
     let msg = vec![
-        Line::styled("◆ NEXUS MINI", theme::title()),
+        Line::styled("[ ] Untitled Mini", theme::title()),
         Line::raw(""),
         Line::raw(format!("Terminal is {}×{}.", area.width, area.height)),
         Line::raw(format!(
@@ -90,12 +90,12 @@ fn render_too_small(f: &mut Frame, area: Rect) {
 fn render_header(f: &mut Frame, area: Rect, v: &View) {
     let mut left = vec![
         Span::styled(
-            " ◆ NEXUS ",
-            Style::new().fg(theme::BG).bg(theme::VIOLET).bold(),
+            " [ ] Untitled ",
+            Style::new().fg(theme::BG).bg(theme::INK).bold(),
         ),
         Span::styled(
-            " MINI ",
-            Style::new().fg(theme::VIOLET).bg(theme::BORDER).bold(),
+            " Mini ",
+            Style::new().fg(theme::INK).bg(theme::BORDER).bold(),
         ),
         Span::styled(concat!(" v", env!("CARGO_PKG_VERSION"), "  "), theme::dim()),
     ];

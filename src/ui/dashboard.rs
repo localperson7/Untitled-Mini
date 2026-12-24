@@ -217,10 +217,7 @@ fn gpu_lines(g: &GpuInfo, width: u16) -> Vec<Line<'static>> {
     let temp_color = g.temp_c.map_or(theme::DIM, theme::temp_color);
 
     let mut out = vec![Line::from(vec![
-        Span::styled(
-            format!("{} ", g.vendor),
-            Style::new().fg(theme::VIOLET).bold(),
-        ),
+        Span::styled(format!("{} ", g.vendor), Style::new().fg(theme::INK).bold()),
         Span::styled(format::truncate(name, name_w), theme::value()),
         Span::raw(gap),
         Span::styled(facts, Style::new().fg(temp_color)),
@@ -283,7 +280,7 @@ fn render_gpu(f: &mut Frame, area: Rect, v: &View) {
     let [text, chart] =
         Layout::vertical([Constraint::Length(text_h), Constraint::Fill(1)]).areas(inner);
     f.render_widget(Paragraph::new(lines), text);
-    spark(f, chart, &v.metrics.gpu_history, theme::VIOLET);
+    spark(f, chart, &v.metrics.gpu_history, theme::INK);
 }
 
 fn render_memory(f: &mut Frame, area: Rect, v: &View) {
@@ -448,7 +445,7 @@ fn render_activity(f: &mut Frame, area: Rect, v: &View) {
             theme::ACCENT,
             (!s.per_core.is_empty()).then_some(s.cpu_pct),
         ),
-        ("GPU", &m.gpu_history, theme::VIOLET, gpu_now),
+        ("GPU", &m.gpu_history, theme::INK, gpu_now),
         (
             "RAM",
             &m.mem_history,

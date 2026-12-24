@@ -72,7 +72,7 @@ fn every_screen_renders_at_every_size() {
         app.screen = screen;
         for (w, h) in SIZES {
             let text = render_text(&app, w, h);
-            assert!(text.contains("NEXUS"), "{screen:?} at {w}x{h}");
+            assert!(text.contains("Untitled"), "{screen:?} at {w}x{h}");
         }
     }
 }

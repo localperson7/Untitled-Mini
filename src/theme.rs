@@ -1,25 +1,25 @@
-//! NEXUS dark palette: deep indigo base, violet and electric-blue accents.
+//! Untitled Mini palette: ink and fog only. Brightness carries the meaning, the more urgent the lighter.
 
 use ratatui::style::{Color, Modifier, Style};
 
-pub const BG: Color = Color::Rgb(8, 8, 17);
-pub const PANEL: Color = Color::Rgb(13, 13, 26);
-pub const BORDER: Color = Color::Rgb(46, 42, 78);
-pub const BORDER_FOCUS: Color = Color::Rgb(150, 110, 255);
-pub const TEXT: Color = Color::Rgb(214, 216, 236);
-pub const DIM: Color = Color::Rgb(112, 112, 150);
-pub const FAINT: Color = Color::Rgb(62, 60, 96);
-/// Electric blue — values, bars, highlights.
-pub const ACCENT: Color = Color::Rgb(72, 170, 255);
-/// NEXUS violet — titles, selection, focus.
-pub const VIOLET: Color = Color::Rgb(160, 118, 255);
-pub const AMBER: Color = Color::Rgb(255, 186, 72);
-pub const OK: Color = Color::Rgb(90, 232, 160);
-pub const CRIT: Color = Color::Rgb(255, 86, 112);
-pub const JARVIS: Color = Color::Rgb(90, 200, 255);
-pub const JARVIS_GLOW: Color = Color::Rgb(190, 240, 255);
-pub const CRAB: Color = Color::Rgb(255, 104, 72);
-pub const CRAB_GLOW: Color = Color::Rgb(255, 190, 150);
+pub const BG: Color = Color::Rgb(11, 12, 14);
+pub const PANEL: Color = Color::Rgb(20, 22, 26);
+pub const BORDER: Color = Color::Rgb(58, 63, 69);
+pub const BORDER_FOCUS: Color = Color::Rgb(233, 236, 238);
+pub const TEXT: Color = Color::Rgb(233, 236, 238);
+pub const DIM: Color = Color::Rgb(169, 176, 181);
+pub const FAINT: Color = Color::Rgb(107, 114, 120);
+/// Fog — values, bars, highlights.
+pub const ACCENT: Color = Color::Rgb(169, 176, 181);
+/// White ink — titles, selection, focus.
+pub const INK: Color = Color::Rgb(245, 247, 248);
+pub const AMBER: Color = Color::Rgb(216, 219, 221);
+pub const OK: Color = Color::Rgb(169, 176, 181);
+pub const CRIT: Color = Color::Rgb(255, 255, 255);
+pub const JARVIS: Color = Color::Rgb(216, 219, 221);
+pub const JARVIS_GLOW: Color = Color::Rgb(255, 255, 255);
+pub const CRAB: Color = Color::Rgb(169, 176, 181);
+pub const CRAB_GLOW: Color = Color::Rgb(245, 247, 248);
 
 pub fn base() -> Style {
     Style::new().fg(TEXT).bg(BG)
@@ -38,7 +38,7 @@ pub fn faint() -> Style {
 }
 
 pub fn title() -> Style {
-    Style::new().fg(VIOLET).add_modifier(Modifier::BOLD)
+    Style::new().fg(INK).add_modifier(Modifier::BOLD)
 }
 
 pub fn value() -> Style {
@@ -46,11 +46,11 @@ pub fn value() -> Style {
 }
 
 pub fn key() -> Style {
-    Style::new().fg(BG).bg(VIOLET).add_modifier(Modifier::BOLD)
+    Style::new().fg(BG).bg(INK).add_modifier(Modifier::BOLD)
 }
 
 pub fn selected() -> Style {
-    Style::new().fg(BG).bg(VIOLET).add_modifier(Modifier::BOLD)
+    Style::new().fg(BG).bg(INK).add_modifier(Modifier::BOLD)
 }
 
 /// Colour for a load-style percentage: calm, busy, hot.

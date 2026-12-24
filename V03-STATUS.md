@@ -1,4 +1,4 @@
-# NEXUS Mini v0.3 development status
+# Untitled Mini v0.3 development status
 
 This is an isolated, incomplete development snapshot, not a release candidate.
 Rust 1.95 or newer, Cargo and an interactive terminal are required for building

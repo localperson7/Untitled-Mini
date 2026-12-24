@@ -233,7 +233,7 @@ pub fn run(
         term.draw(|f| {
             let area = f.area();
             let chunks = Layout::vertical([Constraint::Length(3), Constraint::Min(2), Constraint::Length(3)]).split(area);
-            f.render_widget(Paragraph::new(status_text.as_str()).block(Block::default().borders(Borders::ALL).title("NEXUS MINI — AI SETUP")).wrap(Wrap { trim: false }), chunks[0]);
+            f.render_widget(Paragraph::new(status_text.as_str()).block(Block::default().borders(Borders::ALL).title("Untitled Mini · AI setup")).wrap(Wrap { trim: false }), chunks[0]);
             let mut lines: Vec<Line> = Vec::new();
             match page {
                 Page::Instructions => {
@@ -244,7 +244,7 @@ pub fn run(
                         "macos" => "macOS: https://docs.ollama.com/macos",
                         _ => "https://ollama.com/download",
                     }));
-                    lines.push(Line::raw("Follow the vendor instructions; NEXUS does not install software."));
+                    lines.push(Line::raw("Follow the vendor instructions; Untitled Mini does not install software."));
                     lines.push(Line::raw("Start Ollama locally, return here, and press R to refresh."));
                     lines.push(Line::raw("Esc: back"));
                 },
