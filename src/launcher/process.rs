@@ -376,7 +376,13 @@ mod tests {
     #[test]
     fn stops_only_processes_it_started() {
         let tmp = tempfile::tempdir().unwrap();
-        let mut spec = spec_for(PathBuf::from("/usr/bin/sleep"));
+        // macOS keeps it in /bin, some Linux systems only in /usr/bin.
+        let sleep = ["/bin/sleep", "/usr/bin/sleep"]
+            .into_iter()
+            .map(PathBuf::from)
+            .find(|p| p.exists())
+            .expect("sleep");
+        let mut spec = spec_for(sleep);
         spec.args = vec!["30".into()];
         let mut mgr = LaunchManager::new(vec![spec], tmp.path().join("logs"));
         assert!(mgr.stop(0).is_err());
